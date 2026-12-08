@@ -98,7 +98,7 @@ export function SiteHeader() {
           onClick={() => setIsMenuOpen(false)}
         >
           <img
-            src="/thuluxuryhomes_logo.png"
+            src="/logos/thuluxuryhomes_logo.png"
             alt="Thu Luxury Homes"
             className="h-[5rem] w-[10.5rem] px-2 object-contain max-[560px]:h-[5rem] max-[560px]:w-[8.4rem]"
           />
@@ -188,7 +188,7 @@ export function SiteHeader() {
                   onClick={() => setIsMenuOpen(false)}
                 >
                   <img
-                    src="/thuluxuryhomes_logo.png"
+                    src="/logos/thuluxuryhomes_logo.png"
                     alt="Thu Luxury Homes"
                     className="h-[5rem] w-[9.2rem] object-contain"
                   />
