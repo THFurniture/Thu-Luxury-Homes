@@ -1,3 +1,4 @@
+import { imageAttributes } from "../image-attributes";
 import {
   AnimatePresence,
   m,
@@ -368,6 +369,7 @@ export default function ImageReveal({ items }: ImageRevealProps) {
                 <div className="relative overflow-hidden">
                   <AnimatePresence initial={false} custom={imageDirection} mode="wait">
                     <m.img
+                      {...imageAttributes(activeImage)}
                       key={activeImage}
                       custom={imageDirection}
                       className="absolute inset-0 h-full w-full object-cover"
@@ -491,6 +493,7 @@ export default function ImageReveal({ items }: ImageRevealProps) {
                     mode="wait"
                   >
                     <m.img
+                      {...imageAttributes(mobileImage)}
                       key={mobileImage}
                       className="absolute inset-0 h-full w-full object-cover"
                       src={mobileImage}

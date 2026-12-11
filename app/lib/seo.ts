@@ -1,18 +1,9 @@
+import { siteOrigin } from "../site";
 import type { MetaDescriptor } from "react-router";
-
-type RootLoaderData = {
-  origin?: string;
-};
-
-type MetaMatchWithLoaderData = {
-  id: string;
-  loaderData?: unknown;
-};
 
 type BuildMetaArgs = {
   title: string;
   description: string;
-  origin: string;
   pathname: string;
   imagePath: string;
   imageAlt: string;
@@ -20,35 +11,11 @@ type BuildMetaArgs = {
 
 const ogImageVersion = "20260708";
 
-export function getRequestOrigin(request: Request) {
-  const requestUrl = new URL(request.url);
-  const forwardedHost = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
-  const forwardedProto =
-    request.headers.get("x-forwarded-proto") ?? requestUrl.protocol.replace(":", "");
-
-  if (forwardedHost) {
-    return `${forwardedProto}://${forwardedHost}`;
-  }
-
-  return requestUrl.origin;
-}
-
-export function getMetaOrigin(matches: readonly (MetaMatchWithLoaderData | undefined)[]) {
-  const rootMatch = matches.find((match) => match?.id === "root");
-  const rootData = rootMatch?.loaderData as RootLoaderData | undefined;
-
-  return rootData?.origin ?? "https://thuluxuryhomes.com";
-}
-
-export function absoluteUrl(origin: string, path: string) {
-  return new URL(path, origin).toString();
-}
-
 function canonicalUrl(origin: string, pathname: string) {
   const url = new URL(pathname || "/", origin);
 
   if (url.pathname === "/") {
-    return url.origin;
+    return url.href;
   }
 
   url.pathname = url.pathname.replace(/\/+$/, "");
@@ -66,13 +33,12 @@ function ogImageUrl(origin: string, imagePath: string) {
 export function buildPageMeta({
   title,
   description,
-  origin,
   pathname,
   imagePath,
   imageAlt,
 }: BuildMetaArgs): MetaDescriptor[] {
-  const pageUrl = canonicalUrl(origin, pathname);
-  const imageUrl = ogImageUrl(origin, imagePath);
+  const pageUrl = canonicalUrl(siteOrigin, pathname);
+  const imageUrl = ogImageUrl(siteOrigin, imagePath);
 
   return [
     { title },

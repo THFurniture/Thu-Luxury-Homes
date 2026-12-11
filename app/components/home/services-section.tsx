@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { m, useReducedMotion } from "motion/react";
 import { SectionIntro } from "./section-intro";
 
@@ -34,6 +35,7 @@ export function ServicesSection() {
               transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
             >
               <img
+                {...imageAttributes("/projects-imgs/Not%20shown/w26_residence/w26-residence-4.avif")}
                 className="absolute inset-0 h-full w-full rounded-none object-cover"
                 src="/projects-imgs/Not%20shown/w26_residence/w26-residence-4.avif"
                 alt="Luxuriously staged living room with designer furniture and warm lighting"
@@ -88,6 +90,7 @@ export function ServicesSection() {
               }}
             >
               <img
+                {...imageAttributes("/projects-imgs/Not%20shown/mathers_ave_2495/mathers-ave-2495-west-vancouver-5.avif")}
                 className="absolute inset-0 h-full w-full rounded-none object-cover"
                 src="/projects-imgs/Not%20shown/mathers_ave_2495/mathers-ave-2495-west-vancouver-5.avif"
                 alt="Beautifully refreshed home with layered styling"

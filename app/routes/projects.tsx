@@ -1,10 +1,10 @@
 import { shownProjects } from "../data/projects";
 import { ProjectsPage } from "../components/projects/projects-page";
 import { SitePage } from "../components/site/site-page";
-import { buildPageMeta, getMetaOrigin } from "../lib/seo";
+import { buildPageMeta } from "../lib/seo";
 import type { Route } from "./+types/projects";
 
-export function meta({ matches, location }: Route.MetaArgs) {
+export function meta({ location }: Route.MetaArgs) {
   const searchParams = new URLSearchParams(location.search);
   const selectedProject = shownProjects.find(
     (project) => project.slug === searchParams.get("project"),
@@ -20,8 +20,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
   return buildPageMeta({
     title,
     description,
-    origin: getMetaOrigin(matches),
-    pathname: `${location.pathname}${location.search}`,
+    pathname: "/projects",
     imagePath: `/og/${imageSlug}-og.jpg`,
     imageAlt: selectedProject
       ? `${selectedProject.name} staged interior by Thu Luxury Homes`

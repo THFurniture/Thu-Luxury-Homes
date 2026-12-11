@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import type { Project } from "../../data/projects";
 import { projectsSerifDisplay } from "./projects-styles";
 import { stripStreetNumber } from "./projects-utils";
@@ -29,6 +30,7 @@ export function ProjectsGrid({
               className="group relative aspect-square overflow-hidden border border-white/10 bg-[#111111] text-left"
             >
               <img
+                {...imageAttributes(project.coverImage, "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw")}
                 src={project.coverImage}
                 alt={`${stripStreetNumber(project.name)} staged interior`}
                 className="absolute inset-0 h-full w-full object-cover"

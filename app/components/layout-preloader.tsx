@@ -1,3 +1,4 @@
+import { imageAttributes } from "../image-attributes";
 import { stagger } from "motion";
 import { m, useAnimate, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
@@ -258,6 +259,7 @@ export default function LayoutPreloader({
               style={{ zIndex: index + 1, clipPath: "inset(100% 0% 0% 0% round 1.75rem)" }}
             >
               <img
+                {...imageAttributes(image.src)}
                 className="h-full w-full scale-[1.22] object-cover"
                 src={image.src}
                 alt={image.alt}
@@ -281,6 +283,7 @@ export default function LayoutPreloader({
             <span className="line-mask block overflow-hidden">
               <span className="line-inner block translate-y-[110%]">
                 <img
+                  {...imageAttributes("/logos/thuluxuryhomes_logo.png", "200px")}
                   src="/logos/thuluxuryhomes_logo.png"
                   alt="Thu Luxury Homes"
                   className="h-auto w-full p-12"

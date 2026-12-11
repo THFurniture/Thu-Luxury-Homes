@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type TouchEvent } from "react";
 
@@ -151,6 +152,7 @@ function ProjectGallery({ project, onClose }: ProjectGalleryProps) {
               transition={{ duration: 0.32, ease: projectsEaseOutExpo }}
             >
               <img
+                {...imageAttributes(activeImage)}
                 src={activeImage}
                 alt={`${stripStreetNumber(project.name)} image ${activeImageIndex + 1}`}
                 className="max-h-full max-w-full object-contain"
@@ -230,6 +232,7 @@ function ProjectGallery({ project, onClose }: ProjectGalleryProps) {
                 aria-label={`Show image ${index + 1}`}
               >
                 <img
+                  {...imageAttributes(image)}
                   src={image}
                   alt=""
                   className="h-full w-full object-cover"

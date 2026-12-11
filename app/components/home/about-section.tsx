@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { m, useReducedMotion } from "motion/react";
 
 import { useParallax } from "../../lib/use-parallax";
@@ -42,6 +43,7 @@ export function AboutSection() {
                 }}
               >
                 <img
+                  {...imageAttributes("/projects-imgs/Shown/w_georgia_st_1128/w-georgia-st-1128-4903-vancouver-6.avif")}
                   className="h-full w-full scale-[1.08] object-cover"
                   src="/projects-imgs/Shown/w_georgia_st_1128/w-georgia-st-1128-4903-vancouver-6.avif"
                   alt="Professionally staged Vancouver living space with layered neutral furniture"

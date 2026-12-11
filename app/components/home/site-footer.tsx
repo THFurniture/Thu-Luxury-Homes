@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { MdOutlineEmail } from "react-icons/md";
 import { SiInstagram, SiYoutube } from "react-icons/si";
 import { Link } from "react-router";
@@ -113,6 +114,8 @@ export function SiteFooter() {
         <div className="mt-16 flex items-center justify-between gap-6 border-t border-white/10 pt-8 max-[700px]:flex-col max-[700px]:items-start max-[700px]:gap-5">
           <div className="flex items-center gap-5 max-[560px]:flex-col max-[560px]:items-start max-[560px]:gap-3">
             <img
+              {...imageAttributes("/logos/thuluxuryhomes_logo.png", "200px")}
+              loading="lazy"
               src="/logos/thuluxuryhomes_logo.png"
               alt="Thu Luxury Homes"
               className="h-24 w-auto object-contain opacity-90"

@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { stagger } from "motion";
 import { m, useReducedMotion } from "motion/react";
 
@@ -56,6 +57,7 @@ export function HeroSection() {
       <div className="hero-visuals absolute inset-0">
         <figure className="hero-visual-frame absolute inset-0 overflow-hidden">
           <m.img
+            {...imageAttributes("/home-imgs/home-hero.avif")}
             className="absolute inset-x-0 top-[-20%] h-[140%] w-full object-cover"
             data-parallax="soft"
             src="/home-imgs/home-hero.avif"

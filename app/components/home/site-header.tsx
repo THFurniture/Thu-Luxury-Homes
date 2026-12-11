@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router";
@@ -98,6 +99,7 @@ export function SiteHeader() {
           onClick={() => setIsMenuOpen(false)}
         >
           <img
+            {...imageAttributes("/logos/thuluxuryhomes_logo.png", "200px")}
             src="/logos/thuluxuryhomes_logo.png"
             alt="Thu Luxury Homes"
             className="h-[5rem] w-[10.5rem] px-2 object-contain max-[560px]:h-[5rem] max-[560px]:w-[8.4rem]"
@@ -188,6 +190,7 @@ export function SiteHeader() {
                   onClick={() => setIsMenuOpen(false)}
                 >
                   <img
+                    {...imageAttributes("/logos/thuluxuryhomes_logo.png", "200px")}
                     src="/logos/thuluxuryhomes_logo.png"
                     alt="Thu Luxury Homes"
                     className="h-[5rem] w-[9.2rem] object-contain"
